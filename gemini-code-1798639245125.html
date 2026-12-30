@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Bracelets | Handcrafted Jewelry</title>
+  <style>
+    :root {
+      --bg: #0f0f11;
+      --surface: #18181c;
+      --accent: #d4af37;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 8%;
+      background: rgba(15, 15, 17, 0.92);
+      position: sticky;
+      top: 0;
+      border-bottom: 1px solid #27272a;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-right: 1.5rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .cart-btn {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 8%;
+      background: radial-gradient(circle at top, #272219 0%, var(--bg) 70%);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      letter-spacing: 3px;
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 2rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #000;
+      padding: 0.85rem 1.8rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .collection {
+      padding: 4rem 8%;
+    }
+
+    .collection h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid #27272a;
+      padding: 0.45rem 1.2rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: #000;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid #27272a;
+      border-radius: 14px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-swatch {
+      height: 180px;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      background: linear-gradient(135deg, #27272a, #18181c);
+      border: 1px dashed #3f3f46;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .product-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    .add-btn {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .add-btn:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .about {
+      padding: 3rem 8%;
+    }
+
+    .about-card {
+      background: var(--surface);
+      border: 1px solid #27272a;
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .about-card h2 {
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 8%;
+      color: var(--muted);
+      border-top: 1px solid #27272a;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+    }
+
+    .modal.hidden {
+      display: none;
+    }
+
+    .modal-content {
+      background: var(--surface);
+      border: 1px solid #27272a;
+      border-radius: 16px;
+      width: min(92%, 420px);
+      padding: 1.5rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #27272a;
+    }
+
+    .cart-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">AURA<span>.</span></div>
+    <nav>
+      <a href="#collection">Collection</a>
+      <a href="#about">Our Story</a>
+      <a href="#contact">Contact</a>
+      <button id="cart-btn" class="cart-btn">Cart (<span id="cart-count">0</span>)</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">HANDCRAFTED ELEGANCE</p>
+      <h1>Bracelets Made to Be Layered.</h1>
+      <p class="subtitle">Minimalist chains, beaded cuffs, and custom charms crafted for everyday wear.</p>
+      <a href="#collection" class="cta-btn">Shop the Collection</a>
+    </div>
+  </section>
+
+  <section id="collection" class="collection">
+    <h2>Featured Bracelets</h2>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="chain">Chains</button>
+      <button class="filter-btn" data-filter="beaded">Beaded</button>
+      <button class="filter-btn" data-filter="charm">Charms</button>
+    </div>
+
+    <div class="product-grid" id="product-grid"></div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="about-card">
+      <h2>Crafted With Care</h2>
+      <p>Every piece is hand-assembled in small batches using tarnish-resistant brass, stainless steel, and natural stone beads. Built to stack, gift, and keep.</p>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p>&copy; 2026 Aura Bracelets. All rights reserved.</p>
+    <p>Custom orders &amp; inquiries: <a href="mailto:orders@aurabracelets.example">orders@aurabracelets.example</a></p>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Your Bag</h3>
+        <button id="close-cart" class="close-btn">&times;</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-footer">
+        <strong>Total: $<span id="cart-total">0.00</span></strong>
+        <button id="checkout-btn" class="cta-btn">Order via Email</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Luna Gold Link Bracelet", category: "chain", price: 24.00, desc: "18k gold-plated tarnish-resistant chain." },
+      { id: 2, name: "Obsidian Stone Cuff", category: "beaded", price: 19.00, desc: "Hand-strung matte black lava & onyx beads." },
+      { id: 3, name: "Starlight Charm Stack", category: "charm", price: 29.00, desc: "Set of two layering bracelets with moon charms." },
+      { id: 4, name: "Solstice Rope Chain", category: "chain", price: 22.00, desc: "Minimalist braided stainless steel finish." },
+      { id: 5, name: "Pearl & Brass Beaded", category: "beaded", price: 26.00, desc: "Freshwater-style pearl accent stretch band." },
+      { id: 6, name: "Custom Initial Charm", category: "charm", price: 25.00, desc: "Personalized letter pendant on a fine cable chain." }
+    ];
+
+    let cart = [];
+
+    const grid = document.getElementById("product-grid");
+    const cartCount = document.getElementById("cart-count");
+    const cartModal = document.getElementById("cart-modal");
+    const cartItems = document.getElementById("cart-items");
+    const cartTotal = document.getElementById("cart-total");
+
+    function renderProducts(filter = "all") {
+      const filtered = filter === "all" ? products : products.filter(p => p.category === filter);
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card">
+          <div>
+            <div class="product-swatch">Photo: ${p.name}</div>
+            <div class="product-title">${p.name}</div>
+            <p style="color:#a1a1aa; font-size:0.88rem; margin-top:0.25rem;">${p.desc}</p>
+          </div>
+          <div class="product-meta">
+            <strong>$${p.price.toFixed(2)}</strong>
+            <button class="add-btn" onclick="addToCart(${p.id})">Add to Bag</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      cart.push(item);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      cartCount.textContent = cart.length;
+      cartItems.innerHTML = cart.length === 0
+        ? "<p style='color:#a1a1aa;'>Your bag is empty.</p>"
+        : cart.map((item, idx) => `
+          <div class="cart-item">
+            <span>${item.name}</span>
+            <span>$${item.price.toFixed(2)} <button onclick="removeFromCart(${idx})" style="background:none;border:none;color:#f87171;cursor:pointer;margin-left:8px;">&times;</button></span>
+          </div>
+        `).join("");
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      cartTotal.textContent = total.toFixed(2);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById("cart-btn").addEventListener("click", () => {
+      updateCartUI();
+      cartModal.classList.remove("hidden");
+    });
+
+    document.getElementById("close-cart").addEventListener("click", () => {
+      cartModal.classList.add("hidden");
+    });
+
+    document.getElementById("checkout-btn").addEventListener("click", () => {
+      if (cart.length === 0) return;
+      const summary = cart.map(i => `- ${i.name} ($${i.price.toFixed(2)})`).join("%0A");
+      const total = cart.reduce((sum, item) => sum + item.price, 0).toFixed(2);
+      window.location.href = `mailto:orders@aurabracelets.example?subject=New%20Bracelet%20Order&body=Order%20Summary:%0A${summary}%0A%0ATotal:%20$${total}`;
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
